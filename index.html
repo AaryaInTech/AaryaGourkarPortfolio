@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aarya Gourkar - B.Tech CS Engineer | Data-Driven Developer & ML Practitioner">
+    <meta name="keywords" content="Aarya Gourkar, Portfolio, Machine Learning, Data Science, React, B.Tech CS, Developer, Web Developer">
+    <meta name="author" content="Aarya Gourkar">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aarya Gourkar | Portfolio">
+    <meta property="og:description" content="B.Tech CS Engineer | Data-Driven Developer & ML Practitioner. View projects, skills, and certifications.">
+    <meta property="og:site_name" content="Aarya Gourkar Portfolio">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:title" content="Aarya Gourkar | Portfolio">
+    <meta property="twitter:description" content="B.Tech CS Engineering Student | Data-Driven Developer & ML Practitioner. View projects, skills, and certifications.">
+
+    <title>Aarya Gourkar | Portfolio</title>
+    
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased text-text-dark dark:bg-dark-bg dark:text-dark-text bg-bg-offwhite">
+
+    <!-- CUSTOM CURSOR ELEMENT (Classic pixel pointer) -->
+    <div id="pixel-cursor" class="cursor"></div>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen">
+        <h1 class="game-title text-4xl sm:text-5xl text-accent-green mb-8 select-none">
+            Aarya's Portfolio
+        </h1>
+        <p class="text-xl text-text-gray mb-10 select-none">
+            Press START to load the Developer Profile
+        </p>
+        <!-- VIDEO GAME BUTTON -->
+        <button onclick="startPortfolio()" id="start-button" class="
+            game-start-button 
+            bg-primary-pink text-white font-bold py-4 px-10 text-2xl
+            transition-all duration-100 ease-in-out hover:opacity-90
+        ">
+            START
+        </button>
+        <p class="mt-12 text-lg text-text-gray/70 select-none">
+            // B.Tech CS Engineering: Loading OS...
+        </p>
+    </div>
+
+    <!-- FIXED DARK MODE TOGGLE (Top Right Corner) -->
+    <button id="dark-mode-toggle" onclick="toggleDarkMode()" 
+        class="fixed top-6 right-6 z-[90] p-3 rounded-full shadow-lg transition duration-300 ease-in-out hover:scale-110 focus:outline-none"
+        aria-label="Switch to dark mode">
+        <!-- Initial state: Moon icon (for light mode) -->
+        <span id="dark-mode-icon">
+            <svg class="w-6 h-6 text-text-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </span>
+    </button>
+
+    <!-- Primary Layout Container (This is the main portfolio content) -->
+    <div id="portfolio-main" class="max-w-4xl mx-auto p-4 sm:p-8 opacity-0">
+
+        <!-- Header and Navigation -->
+        <header class="flex flex-row justify-between items-center py-5 px-6 sm:px-8 mb-8 sticky top-0 z-10 
+            bg-bg-offwhite dark:bg-dark-bg bg-opacity-95 dark:bg-opacity-95 backdrop-blur-sm 
+            rounded-xl shadow-lg shadow-bg-soft/50 dark:shadow-dark-card/50 
+            border-b border-bg-soft dark:border-dark-soft transition-colors duration-500">
+            
+            <h1 class="text-2xl sm:text-3xl font-bold text-primary-pink">
+                Aarya Gourkar
+            </h1>
+            
+            <div class="flex items-center">
+                <!-- Hamburger menu button (mobile only) -->
+                <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="sm:hidden text-text-gray dark:text-dark-gray-text hover:text-primary-pink p-2 focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- Desktop Navigation (hidden on mobile) -->
+                <nav class="hidden sm:flex space-x-2 sm:space-x-4">
+                    <button id="home-link" onclick="showPage('home')" class="py-2 px-3 text-lg font-medium text-text-gray dark:text-dark-gray-text transition duration-150 ease-in-out hover:text-primary-pink focus:outline-none">
+                        Home
+                    </button>
+                    <button id="experience-link" onclick="showPage('experience')" class="py-2 px-3 text-lg font-medium text-text-gray dark:text-dark-gray-text transition duration-150 ease-in-out hover:text-primary-pink focus:outline-none">
+                        Experience
+                    </button>
+                    <button id="about-link" onclick="showPage('about')" class="py-2 px-3 text-lg font-medium text-text-gray dark:text-dark-gray-text transition duration-150 ease-in-out hover:text-primary-pink focus:outline-none">
+                        Skills
+                    </button>
+                    <button id="work-link" onclick="showPage('work')" class="py-2 px-3 text-lg font-medium text-text-gray dark:text-dark-gray-text transition duration-150 ease-in-out hover:text-primary-pink focus:outline-none">
+                        Projects
+                    </button>
+                    <button id="certs-link" onclick="showPage('certs')" class="py-2 px-3 text-lg font-medium text-text-gray dark:text-dark-gray-text transition duration-150 ease-in-out hover:text-primary-pink focus:outline-none">
+                        Certifications
+                    </button>
+                    <button id="contact-link" onclick="showPage('contact')" class="py-2 px-3 text-lg font-medium text-text-gray dark:text-dark-gray-text transition duration-150 ease-in-out hover:text-primary-pink focus:outline-none">
+                        Contact
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Mobile Navigation Drawer Overlay -->
+        <div id="mobile-nav-backdrop" onclick="toggleMobileMenu()" class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 sm:hidden"></div>
+        
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav-drawer" class="fixed inset-y-0 right-0 z-50 w-64 bg-bg-card dark:bg-dark-card shadow-2xl border-l border-bg-soft dark:border-dark-soft transform translate-x-full transition-transform duration-300 ease-in-out sm:hidden">
+            <div class="flex justify-end p-6">
+                <button onclick="toggleMobileMenu()" class="text-text-gray dark:text-dark-gray-text hover:text-primary-pink focus:outline-none" aria-label="Close menu">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-4 px-6 pt-4 text-xl">
+                <button id="home-link-mobile" onclick="showPage('home'); toggleMobileMenu()" class="text-left py-3 text-text-gray dark:text-dark-gray-text hover:text-primary-pink focus:outline-none border-b border-bg-soft dark:border-dark-soft">
+                    Home
+                </button>
+                <button id="experience-link-mobile" onclick="showPage('experience'); toggleMobileMenu()" class="text-left py-3 text-text-gray dark:text-dark-gray-text hover:text-primary-pink focus:outline-none border-b border-bg-soft dark:border-dark-soft">
+                    Experience
+                </button>
+                <button id="about-link-mobile" onclick="showPage('about'); toggleMobileMenu()" class="text-left py-3 text-text-gray dark:text-dark-gray-text hover:text-primary-pink focus:outline-none border-b border-bg-soft dark:border-dark-soft">
+                    Skills
+                </button>
+                <button id="work-link-mobile" onclick="showPage('work'); toggleMobileMenu()" class="text-left py-3 text-text-gray dark:text-dark-gray-text hover:text-primary-pink focus:outline-none border-b border-bg-soft dark:border-dark-soft">
+                    Projects
+                </button>
+                <button id="certs-link-mobile" onclick="showPage('certs'); toggleMobileMenu()" class="text-left py-3 text-text-gray dark:text-dark-gray-text hover:text-primary-pink focus:outline-none border-b border-bg-soft dark:border-dark-soft">
+                    Certifications
+                </button>
+                <button id="contact-link-mobile" onclick="showPage('contact'); toggleMobileMenu()" class="text-left py-3 text-text-gray dark:text-dark-gray-text hover:text-primary-pink focus:outline-none border-b border-bg-soft dark:border-dark-soft">
+                    Contact
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="min-h-[60vh]">
+
+            <!-- HOME PAGE -->
+            <section id="home-page" class="page p-6 bg-bg-card dark:bg-dark-card rounded-2xl shadow-xl border border-bg-soft dark:border-dark-soft transition-colors duration-500">
+                <div class="flex flex-col md:flex-row items-center space-y-8 md:space-y-0 md:space-x-12">
+                    <div class="md:w-2/3" id="home-content">
+                        <p class="text-base uppercase tracking-widest text-accent-green mb-2">SOFTWARE DEVELOPER • DATA ANALYTICS • MACHINE LEARNING</p>
+                        <h2 class="text-4xl font-bold leading-tight text-primary-pink mb-6">
+                            Building Modern<br>
+                            <span class="text-text-dark dark:text-white">Software</span> &<br>
+                            Intelligent<br>
+                            Solutions
+                        </h2>
+                        <p class="text-lg text-text-gray dark:text-dark-gray-text mb-8">
+                            Hi, I'm Aarya, I build web applications, interactive dashboards, and AI solutions. My work focuses on creating software that is functional and designed with the user in mind. I enjoy working across the full development lifecycle, from designing user interfaces to analyzing data and implementing machine learning models.
+                        </p>
+
+                    </div>
+                    <!-- Profile Photo -->
+                    <div class="md:w-1/3 w-full flex justify-center md:justify-end">
+                        <div class="relative">
+                            <!-- Cyber frame bag -->
+                            <div class="absolute inset-0 bg-primary-pink/20 rounded-2xl transform rotate-3 scale-105 blur-sm"></div>
+                            <div class="absolute inset-0 bg-accent-green/20 rounded-2xl transform -rotate-2 scale-105 blur-sm"></div>
+                            <div class="relative border-4 border-primary-pink rounded-2xl p-2 bg-bg-card dark:bg-dark-card shadow-2xl shadow-primary-pink/30">
+                                <img src="photo.jpeg" alt="Aarya Gourkar" 
+                                    class="w-64 h-64 md:w-72 md:h-72 rounded-xl object-cover object-top transition-all duration-500 hover:scale-105">
+                                <!-- Cyber corner decorations -->
+                                <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-accent-green"></div>
+                                <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-accent-green"></div>
+                                <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-accent-green"></div>
+                                <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-accent-green"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPERIENCE PAGE -->
+            <section id="experience-page" class="page p-6 bg-bg-card dark:bg-dark-card rounded-2xl shadow-xl border border-bg-soft dark:border-dark-soft transition-colors duration-500">
+                <h2 class="text-4xl font-bold text-primary-pink mb-8 border-b border-bg-soft dark:border-dark-soft pb-2">Experience</h2>
+
+                <!-- Timeline -->
+                <div class="border-l-4 border-primary-pink space-y-8" style="padding-left: 1.5rem;">
+
+                    <!-- 2026 entry -->
+                    <div>
+                        <!-- Role card -->
+                        <div class="bg-bg-soft dark:bg-dark-soft rounded-xl p-5 shadow-md border border-bg-soft dark:border-dark-soft">
+                            <h3 class="text-2xl font-bold text-text-dark dark:text-dark-text">Data Analytics Intern</h3>
+                            <p class="text-accent-green font-semibold text-base uppercase tracking-wider mt-2">EpicBliss Solutions</p>
+                            <p class="text-base text-text-gray dark:text-dark-gray-text">Jan 2026 - July 2026</p>
+
+                            <!-- Tech stack tags -->
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="bg-bg-card dark:bg-dark-card text-primary-pink px-3 py-1 rounded-full text-base font-medium border border-primary-pink">Power BI</span>
+                                <span class="bg-bg-card dark:bg-dark-card text-primary-pink px-3 py-1 rounded-full text-base font-medium border border-primary-pink">SQL</span>
+                                <span class="bg-bg-card dark:bg-dark-card text-primary-pink px-3 py-1 rounded-full text-base font-medium border border-primary-pink">Python</span>
+                            </div>
+
+                            <!-- Deliverables -->
+                            <div class="mt-4">
+                                <p class="text-base font-semibold text-text-dark dark:text-dark-text mb-2">Built BI Dashboards:</p>
+                                <ul class="flex flex-col gap-2">
+                                    <li class="flex items-start gap-2 text-lg text-text-gray dark:text-dark-gray-text">
+                                        <span class="text-accent-green">&#9654;</span> Sales Analytics
+                                    </li>
+                                    <li class="flex items-start gap-2 text-lg text-text-gray dark:text-dark-gray-text">
+                                        <span class="text-accent-green">&#9654;</span> Books Analytics
+                                    </li>
+                                    <li class="flex items-start gap-2 text-lg text-text-gray dark:text-dark-gray-text">
+                                        <span class="text-accent-green">&#9654;</span> Health Trends
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2024 entry -->
+                    <div>
+                        <!-- Role card -->
+                        <div class="bg-bg-soft dark:bg-dark-soft rounded-xl p-5 shadow-md border border-bg-soft dark:border-dark-soft">
+                            <h3 class="text-2xl font-bold text-text-dark dark:text-dark-text">Volunteer</h3>
+                            <p class="text-accent-green font-semibold text-base uppercase tracking-wider mt-2">Cancer Awareness &amp; Rehabilitation Foundation</p>
+                            <p class="text-base text-text-gray dark:text-dark-gray-text">Jul 2024 - Dec 2024</p>
+                            <p class="mt-4 text-lg text-text-gray dark:text-dark-gray-text">Contributed to community outreach, awareness campaigns, and rehabilitation support initiatives.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ABOUT/SKILLS PAGE -->
+            <section id="about-page" class="page p-6 bg-bg-card dark:bg-dark-card rounded-2xl shadow-xl border border-bg-soft dark:border-dark-soft transition-colors duration-500">
+                <h2 class="text-4xl font-bold text-primary-pink mb-6 border-b border-bg-soft dark:border-dark-soft pb-2">Technical Skills & Expertise</h2>
+                <div class="space-y-6 text-lg text-text-dark dark:text-dark-text" id="skills-container">
+                    <div class="text-text-gray dark:text-dark-gray-text italic">Loading skills...</div>
+                </div>
+            </section>
+
+            <!-- WORK/PROJECTS PAGE -->
+            <section id="work-page" class="page p-6 bg-bg-card dark:bg-dark-card rounded-2xl shadow-xl border border-bg-soft dark:border-dark-soft transition-colors duration-500">
+                <h2 class="text-4xl font-bold text-primary-pink mb-6 border-b border-bg-soft dark:border-dark-soft pb-2">Projects</h2>
+                <div class="grid md:grid-cols-1 gap-8" id="projects-container">
+                    <div class="text-text-gray dark:text-dark-gray-text italic">Loading projects...</div>
+                </div>
+            </section>
+            
+            <!-- CERTIFICATIONS PAGE -->
+            <section id="certs-page" class="page p-6 bg-bg-card dark:bg-dark-card rounded-2xl shadow-xl border border-bg-soft dark:border-dark-soft transition-colors duration-500">
+                <h2 class="text-4xl font-bold text-primary-pink mb-6 border-b border-bg-soft dark:border-dark-soft pb-2">Certifications & Training</h2>
+                <p class="text-lg text-text-gray dark:text-dark-gray-text mb-8">
+                    Formal training and specialized knowledge acquired through industry-recognized programs.
+                </p>
+                <div class="grid md:grid-cols-1 gap-4" id="certs-list-container">
+                    <div class="text-text-gray dark:text-dark-gray-text italic">Loading certifications...</div>
+                </div>
+            </section>
+
+            <!-- CONTACT PAGE -->
+            <section id="contact-page" class="page p-6 bg-bg-card dark:bg-dark-card rounded-2xl shadow-xl border border-bg-soft dark:border-dark-soft transition-colors duration-500">
+                <h2 class="text-4xl font-bold text-primary-pink mb-6 border-b border-bg-soft dark:border-dark-soft pb-2">Get In Touch</h2>
+            
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    
+                    <!-- COLUMN 1: CONTACT FORM -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-text-dark dark:text-dark-text">Send a Quick Message</h3>
+                        
+                        <form id="contact-form" class="space-y-4">
+                            
+                            <div>
+                                <label for="name" class="block text-base font-medium text-text-dark dark:text-dark-text mb-1">Your Name</label>
+                                <input type="text" id="name" name="name" required
+                                    class="w-full p-3 rounded-lg border border-bg-soft focus:border-primary-pink focus:ring-1 focus:ring-primary-pink bg-bg-soft dark:bg-dark-soft dark:text-dark-text transition duration-200 text-base">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-base font-medium text-text-dark dark:text-dark-text mb-1">Your Email</label>
+                                <input type="email" id="email" name="email" required
+                                    class="w-full p-3 rounded-lg border border-bg-soft focus:border-primary-pink focus:ring-1 focus:ring-primary-pink bg-bg-soft dark:bg-dark-soft dark:text-dark-text transition duration-200 text-base">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-base font-medium text-text-dark dark:text-dark-text mb-1">Message</label>
+                                <textarea id="message" name="message" rows="4" required
+                                    class="w-full p-3 rounded-lg border border-bg-soft focus:border-primary-pink focus:ring-1 focus:ring-primary-pink bg-bg-soft dark:bg-dark-soft dark:text-dark-text transition duration-200 resize-none text-base"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-accent-green text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out hover:bg-opacity-80 shadow-md hover:shadow-accent-green/30 text-lg">
+                                Send Message
+                            </button>
+
+                            <p id="form-message" class="text-xs text-text-gray/80 dark:text-dark-gray-text/80 italic mt-2 hidden"></p>
+                        </form>
+                    </div>
+
+                    <!-- COLUMN 2: DIRECT LINKS -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-text-dark dark:text-dark-text">Direct Links</h3>
+
+                        <div class="flex items-center space-x-4 p-4 bg-bg-soft dark:bg-dark-soft rounded-lg transition duration-200 hover:shadow-md hover:shadow-bg-soft/50 dark:hover:shadow-dark-card/50">
+                            <svg class="w-7 h-7 text-primary-pink flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2 4v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7"></path></svg>
+                            <div>
+                                <p class="text-base uppercase tracking-wider text-text-gray dark:text-dark-gray-text">Email Address</p>
+                                <a href="mailto:aarya.gourkar05@gmail.com" class="text-lg font-semibold text-text-dark dark:text-dark-text hover:text-primary-pink transition">aarya.gourkar05@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-4 bg-bg-soft dark:bg-dark-soft rounded-lg transition duration-200 hover:shadow-md hover:shadow-bg-soft/50 dark:hover:shadow-dark-card/50">
+                            <svg class="w-7 h-7 text-primary-pink flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.567-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.721 7 2.22z"/></svg>
+                            <div>
+                                <p class="text-base uppercase tracking-wider text-text-gray dark:text-dark-gray-text">Professional Network</p>
+                                <a href="https://www.linkedin.com/in/aarya-gourkar-660097259/" target="_blank" rel="noopener noreferrer" class="text-lg font-semibold text-text-dark dark:text-dark-text hover:text-primary-pink transition">LinkedIn Profile</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-4 bg-bg-soft dark:bg-dark-soft rounded-lg transition duration-200 hover:shadow-md hover:shadow-bg-soft/50 dark:hover:shadow-dark-card/50">
+                            <svg class="w-7 h-7 text-primary-pink flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.111.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.344.726-4.04-1.623-4.04-1.623-.546-1.38-1.334-1.75-1.334-1.75-1.088-.745.083-.73.083-.73 1.205.084 1.838 1.237 1.838 1.237 1.07 1.833 2.807 1.304 3.492.997.108-.775.419-1.304.762-1.604-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.467-2.385 1.235-3.22-.135-.303-.54-1.523.13-3.18 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.67-.137.265 1.877.13 3.18.766.835 1.235 1.91 1.235 3.22 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.605-.015 2.899-.015 3.298 0 .315.216.69.825.575C20.565 21.792 24 17.29 24 12c0-6.627-5.373-12-12-12z" clip-rule="evenodd"/></svg>
+                            <div>
+                                <p class="text-base uppercase tracking-wider text-text-gray dark:text-dark-gray-text">Code & Projects</p>
+                                <a href="https://github.com/aaryaintech" target="_blank" rel="noopener noreferrer" class="text-lg font-semibold text-text-dark dark:text-dark-text hover:text-primary-pink transition">GitHub Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-bg-soft dark:border-dark-soft text-center text-text-gray dark:text-dark-gray-text text-base transition-colors duration-500">
+            <p>&copy; 2026 Aarya Gourkar. All Rights Reserved. Connect on <a href="https://www.linkedin.com/in/aarya-gourkar-660097259/" target="_blank" rel="noopener noreferrer" class="text-primary-pink hover:underline">LinkedIn</a> | <a href="https://github.com/aaryaintech" target="_blank" rel="noopener noreferrer" class="text-primary-pink hover:underline">GitHub</a>.</p>
+        </footer>
+
+    </div>
+
+    <!-- Load JavaScript after DOM -->
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
