@@ -262,3 +262,85 @@ header h1 {
 .mobile-nav-closed {
     transform: translateX(100%);
 }
+
+
+/* --- Missing Utility Classes & Mobile Fixes --- */
+html, body { overflow-x: hidden; max-width: 100%; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.left-0 { left: 0; }
+.bottom-0 { bottom: 0; }
+.w-4 { width: 1rem; }
+.h-4 { height: 1rem; }
+.w-64 { width: 16rem; }
+.h-64 { height: 16rem; }
+.border-4 { border-width: 4px; }
+.border-t-2 { border-top-width: 2px; }
+.border-l-2 { border-left-width: 2px; }
+.border-r-2 { border-right-width: 2px; }
+.border-accent-green { border-color: var(--accent-green); }
+.object-cover { object-fit: cover; }
+.object-top { object-position: top; }
+.bg-primary-pink\/20 { background-color: rgba(232, 62, 140, 0.2); }
+.bg-accent-green\/20 { background-color: rgba(76, 175, 80, 0.2); }
+.rotate-3 { transform: rotate(3deg); }
+.-rotate-2 { transform: rotate(-2deg); }
+.scale-105 { transform: scale(1.05); }
+.blur-sm { filter: blur(4px); }
+.z-\[90\] { z-index: 90; }
+
+#dark-mode-toggle {
+    background-color: var(--bg-card);
+    border: 1px solid var(--bg-soft);
+}
+
+@media (min-width: 768px) {
+    .md\:w-72 { width: 18rem; }
+    .md\:h-72 { height: 18rem; }
+    .md\:justify-end { justify-content: flex-end; }
+}
+
+@media (max-width: 639px) {
+    #splash-screen {
+        padding: 0 1.25rem;
+    }
+    #splash-screen .game-title {
+        font-size: 1.75rem;
+        line-height: 1.35;
+    }
+    #splash-screen p {
+        font-size: 1.125rem;
+    }
+    #dark-mode-toggle {
+        top: auto;
+        bottom: 1.25rem;
+        right: 1.25rem;
+        padding: 0.65rem;
+    }
+    header {
+        padding: 1rem 1.25rem;
+    }
+    header h1 {
+        font-size: 1.05rem;
+        line-height: 1.3;
+    }
+    main h2 {
+        font-size: 1.2rem;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+    }
+    #home-page img {
+        width: 14rem;
+        height: 14rem;
+        max-width: 100%;
+    }
+    #contact-page .flex > div {
+        min-width: 0;
+    }
+    #contact-page a {
+        overflow-wrap: anywhere;
+    }
+    #mobile-nav-drawer {
+        max-width: 80vw;
+    }
+}
