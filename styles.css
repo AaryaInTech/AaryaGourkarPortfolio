@@ -42,8 +42,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
         padding: 0 1.25rem;
     }
     #splash-screen .game-title {
-        font-size: 1.75rem;
-        line-height: 1.35;
+        font-size: 1.5rem;
+        line-height: 1.45;
     }
     #splash-screen p {
         font-size: 1.125rem;
@@ -54,17 +54,29 @@ html, body { overflow-x: hidden; max-width: 100%; }
         right: 1.25rem;
         padding: 0.65rem;
     }
-    header {
-        padding: 1rem 1.25rem;
+    #portfolio-main {
+        padding: 0.75rem;
     }
-    header h1 {
-        font-size: 1.05rem;
-        line-height: 1.3;
+    #portfolio-main header {
+        padding: 0.875rem 1rem;
+        margin-bottom: 1.25rem;
     }
-    main h2 {
-        font-size: 1.2rem;
-        line-height: 1.4;
+    #portfolio-main header h1.text-2xl {
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+    #portfolio-main main h2.text-4xl {
+        font-size: 1.1rem;
+        line-height: 1.55;
         overflow-wrap: break-word;
+        word-break: break-word;
+    }
+    #portfolio-main main h3.text-2xl {
+        font-size: 1.25rem;
+        line-height: 1.35;
+    }
+    #portfolio-main section.page {
+        padding: 1.125rem;
     }
     #home-page img {
         width: 14rem;
