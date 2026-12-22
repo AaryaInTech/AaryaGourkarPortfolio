@@ -1,88 +1,95 @@
-# Aarya Gourkar - Portfolio Website
+# Aarya Gourkar — 2.5D Portfolio
 
-A portfolio website showcasing my projects, skills, certifications, and contact information. Built with a clean separation between frontend and backend, featuring a retro gaming aesthetic with smooth animations and dark mode support.
+A clone of the main portfolio, reskinned as a retro pixel operating system. Same zero-dependency stack (HTML, CSS, vanilla JS). The original site is untouched in the parent folder.
 
-## 🎨 Design Philosophy
+This version adds window chrome, tactile press-buttons, a `LANDSCAPE.EXE` splash with a draggable start dialog, mouse parallax, an optional CRT scanline toggle, an RPG status card on Home, and a character-select project picker with a claw pull.
 
-The website features a **retro gaming aesthetic** with:
-- **Pixel-style custom cursor** that changes color on hover
-- **Press Start 2P** font for headings (retro gaming feel)
-- **VT323** monospace font for body text (readable, game-like)
-- **Dancing Script** for the hero title (elegant contrast)
-- **Pink (#e83e8c) and Green (#4caf50)** color scheme
-- **Smooth GSAP animations** for page transitions
-- **Dark mode support** with seamless transitions
-- **Splash screen** with game-style START button
+Preview from this folder:
 
-## 📁 Project Structure
-
+```bash
+python3 -m http.server 8099
 ```
-porfolioWebsite/
-├── index.html             # Main HTML file
-├── styles.css             # Compiled CSS styles (Tailwind + custom)
+
+Then open `http://localhost:8099`.
+
+---
+
+# Aarya Gourkar — Portfolio Website
+
+A lightweight, retro-themed personal portfolio built with vanilla HTML, CSS, and JavaScript. Designed as a zero-dependency static Single Page Application (SPA) ready to host on GitHub Pages.
+
+## Features
+
+- **Retro gaming aesthetic** with `Press Start 2P`, `VT323`, and `Orbitron` fonts and a pink (`#e83e8c`) & green (`#4caf50`) palette
+- **Splash screen** with an animated `START` button
+- **Custom pixel cursor** on desktop pointer devices (automatically disabled on touch screens and inside text inputs)
+- **Dark / light mode** with system-preference detection (`prefers-color-scheme`) and `localStorage` persistence
+- **Hash-based SPA navigation** (`#home`, `#experience`, `#about`, `#work`, `#certs`, `#contact`) with deep-link support and smooth CSS transitions
+- **Data-driven sections** — skills, projects, and certifications load dynamically from `data.json` using XSS-safe DOM APIs (`createElement` + `textContent`)
+- **Responsive & accessible** mobile slide-out drawer with `aria-expanded`, `aria-current="page"`, and `Escape` key support
+- **Contact form** that opens the visitor's email client via `mailto:` with fields pre-filled
+
+## Tech Stack
+
+- **HTML5**
+- **CSS3** (precompiled **Tailwind CSS** v3.4 + CSS variables for theming)
+- **Vanilla JavaScript** (no frameworks or runtime dependencies)
+- **GitHub Pages** (static hosting)
+
+## Project Structure
+
+```text
+.
+├── index.html             # Markup and static sections (Home, Experience, Contact)
+├── app.js                 # SPA routing, data loading, theme toggle, cursor, form handler
+├── data.json              # Dynamic data for skills, projects, and certifications
+├── styles.css             # Precompiled Tailwind + custom retro styles
 ├── styles.src.css         # Source CSS for rebuilding Tailwind
 ├── tailwind.config.js     # Tailwind CSS configuration
-├── app.js                 # JavaScript application logic
-├── data.json              # Portfolio data (skills, projects, certifications)
-├── photo.jpeg             # Profile image
+├── photo.jpeg             # Profile photo
 ├── .nojekyll              # Disables Jekyll processing on GitHub Pages
-└── README.md              # This file
+└── README.md
 ```
 
-## 🚀 Deployment (GitHub Pages)
+## Live Deployment (GitHub Pages)
 
-This is a static site with no backend or build step required.
+No build step or backend is required:
 
 1. Push this repository to GitHub.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Select your default branch (`main`) and `/ (root)` folder, then click **Save**.
+4. Select `main` and `/ (root)`, then click **Save**.
 
-Your site will be live at `https://<username>.github.io/<repository>/` (or `https://<username>.github.io/` if named `<username>.github.io`).
+Your site will be published at:
+- `https://<username>.github.io/<repository>/` (project site), or
+- `https://<username>.github.io/` (if the repo is named `<username>.github.io`).
 
-## 💻 Local Preview
+## Local Preview
 
-Run any static file server from the project root (opening `index.html` directly via `file://` may block `fetch('./data.json')`):
+Because `app.js` loads `data.json` with `fetch('./data.json')`, serve the folder over HTTP instead of opening `index.html` via `file://`:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://localhost:8000` in your browser.
 
-## 🎯 How It Works
+## Customization
 
-- **Splash Screen:** Appears on load; clicking **START** fades it out and opens the active page (defaults to `#home`, or respects a deep link like `#work`).
-- **Dynamic Content:** `app.js` fetches `./data.json` and renders Skills, Projects, and Certifications using safe DOM APIs (`createElement` + `textContent`).
-- **Navigation (SPA Routing):** Clicking a nav link updates the URL hash, animates between sections, and highlights the active link (`aria-current="page"`).
-- **Dark Mode:** Toggles `.dark` on `<body>`, defaults to your system preference, and persists the choice in `localStorage`.
-- **Custom Cursor:** Enabled on desktop pointer devices and hidden on touch screens and inside text inputs.
-- **Contact Form:** Opens the visitor's email client via `mailto:` with the name, email, and message pre-filled.
+- **Skills, projects, and certifications:** Edit [`data.json`](data.json). Project links must start with `http://` or `https://`.
+- **Bio, experience, contact links, and photo:** Edit [`index.html`](index.html) (or replace `photo.jpeg`).
+- **Colors and fonts:** Update the CSS variables in [`styles.css`](styles.css) (or edit [`styles.src.css`](styles.src.css) and recompile Tailwind using [`tailwind.config.js`](tailwind.config.js)).
+- **Adding a new section:**
+  1. Add a `<section id="your-page" class="page ...">` element in `index.html`.
+  2. Add `'your-page'` to `pageIds` in `app.js`.
+  3. Add matching desktop and mobile nav buttons in the header.
 
-## 🎨 Customization
+## Contact
 
-### Updating Portfolio Data
-Edit `data.json` to update skills, certifications, and projects without touching HTML.
+- **Email:** [aarya.gourkar05@gmail.com](mailto:aarya.gourkar05@gmail.com)
+- **LinkedIn:** [aarya-gourkar](https://www.linkedin.com/in/aarya-gourkar-660097259/)
+- **GitHub:** [@aaryaintech](https://github.com/aaryaintech)
 
-### Modifying Static Sections
-Edit `index.html` to update your bio, experience timeline, contact links, or photo.
+## License
 
-### Modifying Styles
-Edit `styles.css` (or update `styles.src.css` and rebuild with Tailwind using `tailwind.config.js`).
-
-### Adding New Pages
-1. Add a `<section id="new-page" class="page ...">` in `index.html`.
-2. Add `'new-page'` to `pageIds` in `app.js`.
-3. Add matching desktop and mobile navigation buttons in the header.
-
-## 🐛 Troubleshooting
-
-- **Data not loading:** Open the site through a local server (`python3 -m http.server 8000`), not via `file://`, and confirm `data.json` is valid JSON.
-- **New Tailwind classes not applying:** `styles.css` is precompiled — only use classes already present in it, or recompile Tailwind from `styles.src.css`.
-
-## 👤 Author
-
-**Aarya Gourkar**
-- Email: aarya.gourkar05@gmail.com
-- LinkedIn: [aarya-gourkar](https://www.linkedin.com/in/aarya-gourkar-660097259/)
-- GitHub: [aaryaintech](https://github.com/aaryaintech)
+MIT License — feel free to fork and adapt this portfolio for your own use.

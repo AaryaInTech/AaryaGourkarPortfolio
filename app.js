@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             window.location.href = mailtoLink;
             formMessage.textContent = 'Opening your email client...';
-            formMessage.className = 'text-xs text-accent-green italic mt-2';
+            formMessage.className = 'form-note';
             formMessage.classList.remove('hidden');
             contactForm.reset();
         });
@@ -114,7 +114,7 @@ async function fetchPortfolioDataAndRender() {
         updateNavigationStyles(initialPage);
     } catch (error) {
         console.error("Could not load portfolio data:", error);
-        const containers = ['skills-container', 'projects-container', 'certs-list-container'];
+        const containers = ['skills-container', 'char-select', 'certs-list-container'];
         containers.forEach(containerId => {
             const container = document.getElementById(containerId);
             if (container) {
@@ -207,59 +207,154 @@ function renderCertifications(certs) {
  * Renders the project cards dynamically.
  * @param {Array<Object>} projects - The array of project objects.
  */
+const PORTRAIT_MARKS = ['FD', 'AQ', 'GM'];
+let projectCatalog = [];
+let selectedProjectIndex = 0;
+
+function projectLinkLabel(project) {
+    return project.tags && project.tags.some(tag => tag.toLowerCase().includes('research'))
+        ? 'View Project Details'
+        : 'View Codebase';
+}
+
+function shortProjectName(title) {
+    if (title.length <= 28) return title;
+    return title.slice(0, 26).trim() + '…';
+}
+
+/**
+ * Character-select slots plus one inspect card for the active project.
+ * @param {Array<Object>} projects
+ */
 function renderProjects(projects) {
-    const container = document.getElementById('projects-container');
-    if (container && projects && Array.isArray(projects)) {
-        container.textContent = ''; // Safe clear
-        
-        projects.forEach(project => {
-            const linkText = project.tags && project.tags.some(tag => tag.toLowerCase().includes('research')) 
-                ? 'View Project Details' 
-                : 'View Codebase';
-                
-            const card = document.createElement('div');
-            card.className = 'project-card bg-bg-card dark:bg-dark-card p-6 rounded-2xl shadow-lg border border-bg-soft dark:border-dark-soft hover:shadow-primary-pink/20 transition duration-300 transform hover:-translate-y-1';
-            
-            const h3 = document.createElement('h3');
-            h3.className = 'text-2xl font-bold text-text-dark dark:text-dark-text mb-2';
-            h3.textContent = project.title; // XSS Safe
-            
-            const pSubtitle = document.createElement('p');
-            pSubtitle.className = 'text-text-gray dark:text-dark-gray-text text-base uppercase tracking-wider mb-3 text-accent-green font-semibold';
-            pSubtitle.textContent = project.subtitle || ''; // XSS Safe
-            
-            const pDesc = document.createElement('p');
-            pDesc.className = 'text-lg text-text-dark dark:text-dark-text mb-4';
-            pDesc.textContent = project.description; // XSS Safe
-            
-            const tagsContainer = document.createElement('div');
-            tagsContainer.className = 'flex flex-wrap gap-2 text-base';
-            
-            (project.tags || []).forEach(tag => {
-                const tagSpan = document.createElement('span');
-                tagSpan.className = 'bg-bg-soft dark:bg-dark-soft px-3 py-1 rounded-full text-base text-primary-pink';
-                tagSpan.textContent = tag; // XSS Safe
-                tagsContainer.appendChild(tagSpan);
-            });
-            
-            const aLink = document.createElement('a');
-            const rawLink = typeof project.link === 'string' ? project.link : '';
-            aLink.href = /^https?:\/\//i.test(rawLink) ? rawLink : '#';
-            aLink.target = '_blank';
-            aLink.rel = 'noopener noreferrer';
-            aLink.className = 'block mt-4 text-primary-pink hover:underline text-lg font-medium';
-            aLink.textContent = `${linkText} →`; // XSS Safe
-            
-            card.appendChild(h3);
-            card.appendChild(pSubtitle);
-            card.appendChild(pDesc);
-            card.appendChild(tagsContainer);
-            card.appendChild(aLink);
-            
-            container.appendChild(card);
-        });
-    }
+    const slots = document.getElementById('char-select');
+    const stage = document.getElementById('project-stage');
+    if (!slots || !stage || !Array.isArray(projects)) return;
+
+    projectCatalog = projects;
+    slots.textContent = '';
+
+    projects.forEach((project, index) => {
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.className = 'char-slot';
+        slot.dataset.color = String(index % 3);
+        slot.dataset.index = String(index);
+        slot.setAttribute('role', 'option');
+        slot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+
+        const cursor = document.createElement('span');
+        cursor.className = 'char-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        cursor.textContent = '▶';
+
+        const portrait = document.createElement('span');
+        portrait.className = 'char-portrait';
+        portrait.textContent = PORTRAIT_MARKS[index % PORTRAIT_MARKS.length];
+
+        const name = document.createElement('span');
+        name.className = 'char-name';
+        name.textContent = shortProjectName(project.title);
+
+        slot.append(cursor, portrait, name);
+        slot.addEventListener('click', () => selectProject(index, true));
+        slots.appendChild(slot);
+    });
+
+    selectedProjectIndex = 0;
+    selectProject(0, false);
     if (window.updateCursorListeners) window.updateCursorListeners();
+}
+
+function paintProjectStage(index, flip) {
+    const stage = document.getElementById('project-stage');
+    const project = projectCatalog[index];
+    if (!stage || !project) return;
+
+    const apply = () => {
+        stage.textContent = '';
+        stage.dataset.color = String(index % 3);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = project.title;
+
+        const sub = document.createElement('p');
+        sub.className = 'stage-sub';
+        sub.textContent = project.subtitle || '';
+
+        const desc = document.createElement('p');
+        desc.className = 'stage-desc';
+        desc.textContent = project.description;
+
+        const tags = document.createElement('div');
+        tags.className = 'stage-tags';
+        (project.tags || []).forEach(tag => {
+            const chip = document.createElement('span');
+            chip.textContent = tag;
+            tags.appendChild(chip);
+        });
+
+        const link = document.createElement('a');
+        const rawLink = typeof project.link === 'string' ? project.link : '';
+        link.href = /^https?:\/\//i.test(rawLink) ? rawLink : '#';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.className = 'tactile-btn tactile-btn-green';
+        link.textContent = projectLinkLabel(project);
+
+        stage.append(h3, sub, desc, tags, link);
+        if (window.updateCursorListeners) window.updateCursorListeners();
+    };
+
+    if (flip) {
+        stage.classList.add('is-flipping');
+        window.setTimeout(() => {
+            apply();
+            window.setTimeout(() => stage.classList.remove('is-flipping'), 460);
+        }, 200);
+    } else {
+        apply();
+    }
+}
+
+function selectProject(index, flip) {
+    if (!projectCatalog[index]) return;
+    selectedProjectIndex = index;
+    document.querySelectorAll('.char-slot').forEach((slot, i) => {
+        const on = i === index;
+        slot.classList.toggle('is-selected', on);
+        slot.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    paintProjectStage(index, flip);
+}
+
+function pullClaw() {
+    if (!projectCatalog.length) return;
+    const button = document.getElementById('claw-btn');
+    const result = document.getElementById('claw-result');
+    if (button) button.classList.add('claw-btn-busy');
+
+    let hops = 0;
+    const hopsMax = 8;
+    const timer = window.setInterval(() => {
+        const idx = Math.floor(Math.random() * projectCatalog.length);
+        document.querySelectorAll('.char-slot').forEach((slot, i) => {
+            slot.classList.toggle('is-selected', i === idx);
+        });
+        hops += 1;
+        if (hops >= hopsMax) {
+            window.clearInterval(timer);
+            let pick = Math.floor(Math.random() * projectCatalog.length);
+            if (projectCatalog.length > 1 && pick === selectedProjectIndex) {
+                pick = (pick + 1) % projectCatalog.length;
+            }
+            selectProject(pick, true);
+            if (result) result.textContent = 'CLAW LOCKED: ' + projectCatalog[pick].title;
+            if (button) button.classList.remove('claw-btn-busy');
+            const stage = document.getElementById('project-stage');
+            if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }, 90);
 }
 
 // --- Custom Cursor Logic (Performance optimized, Accessible, Handles Touch Screens) ---
@@ -482,9 +577,169 @@ function updateNavigationStyles(activePageId) {
 
 // --- Window Initialization ---
 
+function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function setupBootBar() {
+    const bar = document.getElementById('boot-bar');
+    const fill = document.getElementById('splash-load-fill');
+    const pct = document.getElementById('boot-pct');
+    const text = document.getElementById('boot-text');
+    if (!bar || !fill) return;
+
+    const lines = ['BOOTING AARYA.OS', 'MOUNTING WINDOWS', 'LOADING PIXELS', 'READY'];
+    bar.classList.add('is-running');
+    if (prefersReducedMotion()) {
+        fill.style.width = '100%';
+        if (pct) pct.textContent = '100%';
+        if (text) text.textContent = 'READY';
+        bar.setAttribute('aria-valuenow', '100');
+        return;
+    }
+
+    const started = performance.now();
+    const duration = 2400;
+    function frame(now) {
+        const t = Math.min(1, (now - started) / duration);
+        const value = Math.round(t * 100);
+        if (pct) pct.textContent = value + '%';
+        bar.setAttribute('aria-valuenow', String(value));
+        if (text) text.textContent = lines[Math.min(lines.length - 1, Math.floor(t * lines.length))];
+        if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+}
+
+function setupStartDialog() {
+    const popup = document.getElementById('start-popup');
+    const handle = document.getElementById('popup-drag');
+    const noBtn = document.getElementById('start-no');
+    if (noBtn) {
+        noBtn.addEventListener('click', () => {
+            if (!popup) return;
+            popup.classList.remove('shake');
+            void popup.offsetWidth;
+            popup.classList.add('shake');
+        });
+    }
+    if (!popup || !handle) return;
+    if (window.matchMedia('(max-width: 800px)').matches) return;
+
+    let drag = null;
+    handle.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        const parent = popup.offsetParent;
+        if (!parent) return;
+        const rect = popup.getBoundingClientRect();
+        const parentRect = parent.getBoundingClientRect();
+        drag = {
+            dx: e.clientX - rect.left,
+            dy: e.clientY - rect.top,
+            parent
+        };
+        popup.style.left = (rect.left - parentRect.left) + 'px';
+        popup.style.top = (rect.top - parentRect.top) + 'px';
+        popup.style.right = 'auto';
+        popup.style.bottom = 'auto';
+        handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const parentRect = drag.parent.getBoundingClientRect();
+        let x = e.clientX - parentRect.left - drag.dx;
+        let y = e.clientY - parentRect.top - drag.dy;
+        x = Math.max(0, Math.min(x, parentRect.width - popup.offsetWidth));
+        y = Math.max(0, Math.min(y, parentRect.height - popup.offsetHeight));
+        popup.style.left = x + 'px';
+        popup.style.top = y + 'px';
+    });
+    const endDrag = () => { drag = null; };
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+}
+
+function setupParallax() {
+    if (window.matchMedia('(pointer: coarse)').matches || prefersReducedMotion()) return;
+    const nodes = () => document.querySelectorAll('[data-depth]');
+    document.addEventListener('mousemove', (e) => {
+        const x = e.clientX / window.innerWidth - 0.5;
+        const y = e.clientY / window.innerHeight - 0.5;
+        nodes().forEach((el) => {
+            if (el.classList.contains('tilt-card')) return;
+            const depth = parseFloat(el.dataset.depth) || 0;
+            el.style.transform = `translate(${(x * depth).toFixed(1)}px, ${(y * depth).toFixed(1)}px)`;
+        });
+    });
+}
+
+function setupTilt() {
+    if (window.matchMedia('(pointer: coarse)').matches || prefersReducedMotion()) return;
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const lift = card.id === 'project-stage' ? 'translateY(-4px)' : '';
+            card.style.transform = `rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg) ${lift}`;
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
+}
+
+function setupCrtToggle() {
+    const button = document.getElementById('crt-toggle');
+    if (!button) return;
+    let on = false;
+    try { on = localStorage.getItem('crt') === 'on'; } catch (e) { on = false; }
+    const apply = (enabled) => {
+        document.body.classList.toggle('crt-on', enabled);
+        button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    };
+    apply(on);
+    button.addEventListener('click', () => {
+        on = !document.body.classList.contains('crt-on');
+        apply(on);
+        try { localStorage.setItem('crt', on ? 'on' : 'off'); } catch (e) { /* ignore */ }
+    });
+}
+
+function setupStatusClock() {
+    const dateEl = document.getElementById('rpg-date');
+    const clockEl = document.getElementById('rpg-clock');
+    const paint = () => {
+        const now = new Date();
+        if (dateEl) {
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            dateEl.textContent = month + '/' + day;
+        }
+        if (clockEl) {
+            clockEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+    };
+    paint();
+    window.setInterval(paint, 1000);
+}
+
+function setupClaw() {
+    const button = document.getElementById('claw-btn');
+    if (button) button.addEventListener('click', pullClaw);
+}
+
 window.onload = () => {
     // Apply saved or system color theme
     initTheme();
+
+    setupBootBar();
+    setupStartDialog();
+    setupParallax();
+    setupTilt();
+    setupCrtToggle();
+    setupStatusClock();
+    setupClaw();
 
     // Fetch data and build pages dynamically
     fetchPortfolioDataAndRender();
