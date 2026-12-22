@@ -328,34 +328,7 @@ function selectProject(index, flip) {
     paintProjectStage(index, flip);
 }
 
-function pullClaw() {
-    if (!projectCatalog.length) return;
-    const button = document.getElementById('claw-btn');
-    const result = document.getElementById('claw-result');
-    if (button) button.classList.add('claw-btn-busy');
 
-    let hops = 0;
-    const hopsMax = 8;
-    const timer = window.setInterval(() => {
-        const idx = Math.floor(Math.random() * projectCatalog.length);
-        document.querySelectorAll('.char-slot').forEach((slot, i) => {
-            slot.classList.toggle('is-selected', i === idx);
-        });
-        hops += 1;
-        if (hops >= hopsMax) {
-            window.clearInterval(timer);
-            let pick = Math.floor(Math.random() * projectCatalog.length);
-            if (projectCatalog.length > 1 && pick === selectedProjectIndex) {
-                pick = (pick + 1) % projectCatalog.length;
-            }
-            selectProject(pick, true);
-            if (result) result.textContent = 'CLAW LOCKED: ' + projectCatalog[pick].title;
-            if (button) button.classList.remove('claw-btn-busy');
-            const stage = document.getElementById('project-stage');
-            if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-    }, 90);
-}
 
 // --- Custom Cursor Logic (Performance optimized, Accessible, Handles Touch Screens) ---
 
@@ -435,11 +408,17 @@ function toggleMobileMenu(forceClose = false) {
             backdrop.classList.add('pointer-events-none');
             if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
         } else {
+            drawer.style.willChange = 'transform';
+            backdrop.style.willChange = 'opacity';
             drawer.classList.remove('mobile-nav-closed', 'translate-x-full');
             drawer.classList.add('mobile-nav-open');
             backdrop.classList.replace('opacity-0', 'opacity-100');
             backdrop.classList.remove('pointer-events-none');
             if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+            setTimeout(() => {
+                drawer.style.willChange = '';
+                backdrop.style.willChange = '';
+            }, 200);
         }
     }
 }
@@ -615,6 +594,8 @@ function setupStartDialog() {
     const popup = document.getElementById('start-popup');
     const handle = document.getElementById('popup-drag');
     const noBtn = document.getElementById('start-no');
+    const yesBtn = document.getElementById('start-button');
+    
     if (noBtn) {
         noBtn.addEventListener('click', () => {
             if (!popup) return;
@@ -622,6 +603,42 @@ function setupStartDialog() {
             void popup.offsetWidth;
             popup.classList.add('shake');
         });
+
+        // Make NO button move away when cursor approaches
+        const fleeDistance = 90;
+        let noBtnOffsetX = 0;
+        let noBtnOffsetY = 0;
+
+        const moveAway = (e) => {
+            if (!noBtn || !popup || popup.style.display === 'none') return;
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            const dist = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
+
+            if (dist < fleeDistance) {
+                const angle = Math.atan2(btnCenterY - e.clientY, btnCenterX - e.clientX);
+                const moveDistance = fleeDistance - dist + 35;
+                const moveX = Math.cos(angle) * moveDistance;
+                const moveY = Math.sin(angle) * moveDistance;
+
+                noBtnOffsetX += moveX;
+                noBtnOffsetY += moveY;
+
+                noBtn.style.transform = `translate(${noBtnOffsetX.toFixed(1)}px, ${noBtnOffsetY.toFixed(1)}px)`;
+            }
+        };
+
+        document.addEventListener('mousemove', moveAway);
+
+        // Reset NO button position when YES is clicked
+        if (yesBtn) {
+            yesBtn.addEventListener('click', () => {
+                noBtnOffsetX = 0;
+                noBtnOffsetY = 0;
+                noBtn.style.transform = '';
+            });
+        }
     }
     if (!popup || !handle) return;
     if (window.matchMedia('(max-width: 800px)').matches) return;
@@ -724,10 +741,7 @@ function setupStatusClock() {
     window.setInterval(paint, 1000);
 }
 
-function setupClaw() {
-    const button = document.getElementById('claw-btn');
-    if (button) button.addEventListener('click', pullClaw);
-}
+
 
 window.onload = () => {
     // Apply saved or system color theme
@@ -739,7 +753,6 @@ window.onload = () => {
     setupTilt();
     setupCrtToggle();
     setupStatusClock();
-    setupClaw();
 
     // Fetch data and build pages dynamically
     fetchPortfolioDataAndRender();
