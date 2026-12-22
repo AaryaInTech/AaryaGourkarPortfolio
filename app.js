@@ -605,7 +605,7 @@ function setupStartDialog() {
         });
 
         // Make NO button move away when cursor approaches
-        const fleeDistance = 90;
+        const fleeDistance = 45;
         let noBtnOffsetX = 0;
         let noBtnOffsetY = 0;
 
